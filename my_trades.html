@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 我的发布/交易</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .tab-active { color: #16a34a; border-bottom: 2px solid #16a34a; font-weight: bold; }
+        .status-badge { font-size: 10px; padding: 2px 8px; border-radius: 99px; }
+        .bottom-nav { 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(15px); 
+            border-top: 1px solid #f0fdf4; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding-bottom: 20px; 
+            z-index: 50; 
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-4 bg-white sticky top-0 z-20">
+<div class="flex items-center justify-between">
+<a class="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full active:scale-90 transition-transform" href="profile.html">
+<iconify-icon class="text-xl" icon="mingcute:left-line"></iconify-icon>
+</a>
+<h1 class="text-lg font-bold text-gray-800">我的发布/交易</h1>
+<div class="w-10"></div>
+</div>
+<!-- Tabs -->
+<div class="flex mt-6 border-b border-gray-100">
+<button class="flex-1 py-3 text-sm text-center tab-active transition-all" id="tab-posts" onclick="switchTab('posts')">我的发布</button>
+<button class="flex-1 py-3 text-sm text-gray-500 text-center transition-all" id="tab-records" onclick="switchTab('records')">交易记录</button>
+</div>
+</div>
+<div class="scroll-content px-6 pb-24">
+<!-- 我的发布列表 -->
+<div class="space-y-4 mt-4" id="posts-content">
+<!-- 发布项 1 (审核中) -->
+<div class="bg-white rounded-2xl border border-green-50 p-3 shadow-sm flex gap-4">
+<img alt="Second-hand Desk Lamp" class="w-20 h-20 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/fd3bb7a7117e474a9269cfd476f2c4c4.jpg"/>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-1">欧普照明护眼台灯</h4>
+<span class="status-badge bg-orange-50 text-orange-500">审核中</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">发布时间: 2026-04-17 10:30</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-green-600 font-bold text-sm">120 积分</span>
+<div class="flex gap-2">
+<button class="text-[10px] text-gray-400 px-2 py-1 border border-gray-100 rounded-md">编辑</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 发布项 2 (已上架) -->
+<div class="bg-white rounded-2xl border border-green-50 p-3 shadow-sm flex gap-4">
+<img alt="Green Plant Pothos" class="w-20 h-20 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/354db6cd62c14d6c8153a491adee3529.jpg"/>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-1">自家培育绿萝盆栽</h4>
+<span class="status-badge bg-green-50 text-green-600">已上架</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">发布时间: 2026-04-15 14:20</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-green-600 font-bold text-sm">50 积分</span>
+<div class="flex gap-2">
+<button class="text-[10px] text-gray-600 px-2 py-1 border border-gray-100 rounded-md">下架</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 发布项 3 (已下架) -->
+<div class="bg-white rounded-2xl border border-green-50 p-3 shadow-sm flex gap-4 opacity-70">
+<img alt="Yoga Mat" class="w-20 h-20 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/83b6bc82c0bd43e2b3b5df14a3b840c0.jpg"/>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-1">加厚防滑瑜伽垫</h4>
+<span class="status-badge bg-gray-100 text-gray-500">已下架</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">发布时间: 2026-04-10 09:00</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-green-600 font-bold text-sm">200 积分</span>
+<div class="flex gap-2">
+<button class="text-[10px] text-green-600 px-2 py-1 border border-green-100 rounded-md">重新上架</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 交易记录列表 -->
+<div class="hidden space-y-4 mt-4" id="records-content">
+<!-- 记录 1 (卖家) -->
+<div class="bg-white rounded-2xl border border-green-50 p-4 shadow-sm" onclick="showDetail('卖出')">
+<div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-50">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-green-600" icon="mingcute:arrow-right-up-line"></iconify-icon>
+<span class="text-xs font-bold text-gray-600">我卖出的</span>
+</div>
+<span class="text-[10px] text-green-600 font-bold">交易成功</span>
+</div>
+<div class="flex gap-4">
+<img alt="Old Book History" class="w-16 h-16 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/63b463ffaf0c4978babc62f1fcc49750.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">《明朝那些事儿》全集</h4>
+<p class="text-[10px] text-gray-400 mt-1">对方: 王大卫 (虎丘路社区)</p>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-800 font-bold">+ 300 <span class="text-[10px] text-gray-400">积分</span></span>
+<span class="text-[10px] text-gray-400">2026-04-16 18:22</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 记录 2 (买家) -->
+<div class="bg-white rounded-2xl border border-green-50 p-4 shadow-sm" onclick="showDetail('买入')">
+<div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-50">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-blue-600" icon="mingcute:arrow-left-down-line"></iconify-icon>
+<span class="text-xs font-bold text-gray-600">我买入的</span>
+</div>
+<span class="text-[10px] text-blue-600 font-bold">交易成功</span>
+</div>
+<div class="flex gap-4">
+<img alt="Electric Kettle" class="w-16 h-16 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/820ebab181b444e5bfd4bd310611ba8f.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">米家恒温电水壶</h4>
+<p class="text-[10px] text-gray-400 mt-1">对方: 张阿姨 (观景社区)</p>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-800 font-bold">- 450 <span class="text-[10px] text-gray-400">积分</span></span>
+<span class="text-[10px] text-gray-400">2026-04-14 11:05</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 记录 3 (买家 - 进行中) -->
+<div class="bg-white rounded-2xl border border-green-50 p-4 shadow-sm">
+<div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-50">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-blue-600" icon="mingcute:arrow-left-down-line"></iconify-icon>
+<span class="text-xs font-bold text-gray-600">我买入的</span>
+</div>
+<span class="text-[10px] text-orange-500 font-bold">待对方确认</span>
+</div>
+<div class="flex gap-4">
+<img alt="Desk Fan" class="w-16 h-16 rounded-xl object-cover bg-gray-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/a9f96cd38c864840b90a2e8ff8624101.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">USB静音小风扇</h4>
+<p class="text-[10px] text-gray-400 mt-1">对方: 李小强 (虎丘路社区)</p>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-800 font-bold">- 80 <span class="text-[10px] text-gray-400">积分</span></span>
+<span class="text-[10px] text-gray-400">2026-04-17 14:10</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button class="px-4 py-1.5 border border-gray-200 text-gray-500 rounded-full text-[10px]">取消交易</button>
+<button class="px-4 py-1.5 bg-green-600 text-white rounded-full text-[10px]">联系对方</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 详情弹窗 (模拟) -->
+<div class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6 backdrop-blur-sm" id="detail-modal">
+<div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-gray-800" id="detail-title">交易详情</h3>
+<button onclick="hideDetail()"><iconify-icon class="text-xl text-gray-400" icon="mingcute:close-line"></iconify-icon></button>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-xs text-gray-400">交易单号</span>
+<span class="text-xs text-gray-800 font-mono">TK2026041788291</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-gray-400">交易时间</span>
+<span class="text-xs text-gray-800">2026-04-17 14:10:32</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-gray-400">交易对象</span>
+<span class="text-xs text-gray-800">社区居民 - 李小强</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-gray-400">交易金额</span>
+<span class="text-sm text-green-600 font-bold">80 积分</span>
+</div>
+<div class="flex justify-between border-t border-dashed border-gray-100 pt-4">
+<span class="text-xs text-gray-400">物品状态</span>
+<span class="text-xs text-gray-800">已完成交接</span>
+</div>
+</div>
+<button class="w-full bg-green-600 text-white py-3 rounded-2xl mt-6 font-bold shadow-lg shadow-green-100 active:scale-95 transition-transform" onclick="hideDetail()">我知道了</button>
+</div>
+</div>
+</div>
+<!-- 悬浮发布按钮 -->
+<a class="fixed bottom-24 right-6 w-14 h-14 bg-green-600 text-white rounded-full shadow-xl flex items-center justify-center active:scale-90 transition-transform z-30" href="trade.html">
+<iconify-icon class="text-2xl" icon="mingcute:add-line"></iconify-icon>
+</a>
+<!-- 底部导航 -->
+<div class="bottom-nav">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:home-5-fill"></iconify-icon>
+<span class="text-[10px]">首页</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="action.html">
+<iconify-icon class="text-2xl" icon="mingcute:dot-grid-fill"></iconify-icon>
+<span class="text-[10px]">记录</span>
+</a>
+<div class="relative -top-6">
+<a class="w-14 h-14 bg-green-600 rounded-full border-[6px] border-white shadow-lg flex items-center justify-center text-white active:scale-90 transition-transform" href="scan.html">
+<iconify-icon class="text-2xl" icon="mingcute:scan-2-line"></iconify-icon>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="mall.html">
+<iconify-icon class="text-2xl" icon="mingcute:store-2-fill"></iconify-icon>
+<span class="text-[10px]">商城</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-green-600" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-fill"></iconify-icon>
+<span class="text-[10px] font-bold">我的</span>
+</a>
+</div>
+</div>
+<script>
+        function switchTab(tab) {
+            const postsTab = document.getElementById('tab-posts');
+            const recordsTab = document.getElementById('tab-records');
+            const postsContent = document.getElementById('posts-content');
+            const recordsContent = document.getElementById('records-content');
+
+            if (tab === 'posts') {
+                postsTab.classList.add('tab-active');
+                postsTab.classList.remove('text-gray-500');
+                recordsTab.classList.remove('tab-active');
+                recordsTab.classList.add('text-gray-500');
+                postsContent.classList.remove('hidden');
+                recordsContent.classList.add('hidden');
+            } else {
+                recordsTab.classList.add('tab-active');
+                recordsTab.classList.remove('text-gray-500');
+                postsTab.classList.remove('tab-active');
+                postsTab.classList.add('text-gray-500');
+                recordsContent.classList.remove('hidden');
+                postsContent.classList.add('hidden');
+            }
+        }
+
+        function showDetail(type) {
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.getElementById('detail-title').innerText = type + '交易详情';
+        }
+
+        function hideDetail() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

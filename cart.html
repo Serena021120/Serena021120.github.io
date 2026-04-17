@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 购物车</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #f8fafc; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; padding-bottom: 180px; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .safe-area-bottom { height: 34px; background: white; }
+        .item-card { transition: transform 0.2s; }
+        .item-card:active { transform: scale(0.98); }
+        .quantity-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #e2e8f0; color: #64748b; }
+        .quantity-btn:active { background: #f1f5f9; }
+        .checkbox-custom { width: 20px; height: 20px; border: 2px solid #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .checkbox-custom.checked { background: #16a34a; border-color: #16a34a; color: white; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部导航 -->
+<div class="px-6 pt-12 pb-4 bg-white border-b border-gray-100 flex items-center justify-between z-10">
+<div class="flex items-center gap-3">
+<a class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 active:scale-90 transition-transform" href="mall.html">
+<iconify-icon class="text-xl" icon="mingcute:left-line"></iconify-icon>
+</a>
+<h1 class="text-lg font-bold text-gray-800">购物车</h1>
+</div>
+<button class="text-sm font-medium text-gray-500" id="edit-btn" onclick="toggleEdit()">编辑</button>
+</div>
+<div class="scroll-content" id="cart-content">
+<!-- 购物车商品列表 -->
+<div class="px-4 mt-4 space-y-3" id="item-list">
+<!-- 商品 1 -->
+<div class="bg-white rounded-2xl p-3 flex items-center gap-3 shadow-sm item-card" id="item-1">
+<div class="checkbox-custom checked" id="check-1" onclick="toggleItem(1)">
+<iconify-icon class="text-sm" icon="mingcute:check-fill"></iconify-icon>
+</div>
+<img alt="Eco Mug" class="w-20 h-20 rounded-xl object-cover bg-gray-100" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/95f8729337c44039b985c3358890decd.jpg"/>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-gray-800 truncate">虎丘综改区定制小麦秸秆随行杯</h4>
+<p class="text-[10px] text-gray-400 mt-1">颜色：自然麦色 | 规格：400ml</p>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-bold text-base">800</span>
+<span class="text-[10px] text-green-400 font-bold">Points</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="quantity-btn" onclick="updateQty(1, -1)"><iconify-icon icon="mingcute:minimize-line"></iconify-icon></button>
+<span class="text-sm font-bold w-4 text-center" id="qty-1">1</span>
+<button class="quantity-btn" onclick="updateQty(1, 1)"><iconify-icon icon="mingcute:add-line"></iconify-icon></button>
+</div>
+</div>
+</div>
+</div>
+<!-- 商品 2 -->
+<div class="bg-white rounded-2xl p-3 flex items-center gap-3 shadow-sm item-card" id="item-2">
+<div class="checkbox-custom checked" id="check-2" onclick="toggleItem(2)">
+<iconify-icon class="text-sm" icon="mingcute:check-fill"></iconify-icon>
+</div>
+<img alt="Laundry Detergent" class="w-20 h-20 rounded-xl object-cover bg-gray-100" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/16e3548c26574a50b2d451c403b62db3.jpg"/>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-gray-800 truncate">绿色无磷浓缩洗衣液 1kg</h4>
+<p class="text-[10px] text-gray-400 mt-1">天然植萃 | 低泡易漂</p>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-bold text-base">1200</span>
+<span class="text-[10px] text-green-400 font-bold">Points</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="quantity-btn" onclick="updateQty(2, -1)"><iconify-icon icon="mingcute:minimize-line"></iconify-icon></button>
+<span class="text-sm font-bold w-4 text-center" id="qty-2">2</span>
+<button class="quantity-btn" onclick="updateQty(2, 1)"><iconify-icon icon="mingcute:add-line"></iconify-icon></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 空状态 (默认隐藏) -->
+<div class="hidden flex flex-col items-center justify-center py-20 px-10" id="empty-state">
+<div class="w-32 h-32 bg-green-50 rounded-full flex items-center justify-center mb-6">
+<iconify-icon class="text-5xl text-green-200" icon="mingcute:shopping-cart-2-line"></iconify-icon>
+</div>
+<p class="text-gray-500 font-medium">您的购物车空空如也</p>
+<p class="text-gray-400 text-xs mt-2 text-center">快去挑选低碳好物，开启环保生活吧！</p>
+<a class="mt-8 px-8 py-3 bg-green-600 text-white rounded-xl font-bold shadow-lg shadow-green-100 active:scale-95 transition-all" href="mall.html">去逛逛</a>
+</div>
+<!-- 推荐商品 -->
+<div class="mt-8 px-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-gray-800 flex items-center gap-2">
+<iconify-icon class="text-green-500" icon="mingcute:sparkles-line"></iconify-icon>
+                    为你推荐
+                </h3>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white rounded-2xl overflow-hidden border border-gray-100">
+<img alt="Bamboo Toothbrush" class="w-full h-32 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/85694491e1b14667a40dd3fd0a6c0338.jpg"/>
+<div class="p-2">
+<h5 class="text-xs font-bold text-gray-800 truncate">天然原木竹牙刷</h5>
+<p class="text-[10px] text-green-600 font-bold mt-1">150 Points</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl overflow-hidden border border-gray-100">
+<img alt="Organic Cotton Bag" class="w-full h-32 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/164a6fa6484642a1b73a4c0cb5c4af5c.jpg"/>
+<div class="p-2">
+<h5 class="text-xs font-bold text-gray-800 truncate">有机棉简约环保袋</h5>
+<p class="text-[10px] text-green-600 font-bold mt-1">450 Points</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部结算区域 -->
+<div class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-100 p-4 z-20 shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)]">
+<!-- 优惠券选择 -->
+<div class="flex items-center justify-between mb-4 bg-orange-50 px-4 py-2 rounded-xl">
+<div class="flex items-center gap-2 text-orange-600">
+<iconify-icon icon="mingcute:ticket-line"></iconify-icon>
+<span class="text-xs font-bold">可用优惠券 (2张)</span>
+</div>
+<iconify-icon class="text-orange-400" icon="mingcute:right-line"></iconify-icon>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2" onclick="toggleSelectAll()">
+<div class="checkbox-custom checked" id="check-all">
+<iconify-icon class="text-sm" icon="mingcute:check-fill"></iconify-icon>
+</div>
+<span class="text-sm font-medium text-gray-600">全选</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="text-[10px] text-gray-400">合计</p>
+<p class="text-lg font-black text-green-600" id="total-points">3200 <span class="text-[10px]">Points</span></p>
+</div>
+<button class="bg-green-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-green-100 active:scale-95 transition-all" id="checkout-btn">
+                    去结算
+                </button>
+</div>
+</div>
+<div class="safe-area-bottom"></div>
+</div>
+</div>
+<script>
+    let cartItems = [
+        { id: 1, name: '虎丘综改区定制小麦秸秆随行杯', price: 800, qty: 1, selected: true },
+        { id: 2, name: '绿色无磷浓缩洗衣液 1kg', price: 1200, qty: 2, selected: true }
+    ];
+
+    function updateUI() {
+        const totalPoints = cartItems
+            .filter(item => item.selected)
+            .reduce((sum, item) => sum + item.price * item.qty, 0);
+        
+        document.getElementById('total-points').innerHTML = `${totalPoints.toLocaleString()} <span class="text-[10px]">Points</span>`;
+        
+        const allSelected = cartItems.length > 0 && cartItems.every(item => item.selected);
+        const checkAll = document.getElementById('check-all');
+        if (allSelected) {
+            checkAll.classList.add('checked');
+        } else {
+            checkAll.classList.remove('checked');
+        }
+
+        if (cartItems.length === 0) {
+            document.getElementById('item-list').classList.add('hidden');
+            document.getElementById('empty-state').classList.remove('hidden');
+            document.getElementById('edit-btn').classList.add('hidden');
+        } else {
+            document.getElementById('item-list').classList.remove('hidden');
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('edit-btn').classList.remove('hidden');
+        }
+    }
+
+    function toggleItem(id) {
+        const item = cartItems.find(i => i.id === id);
+        if (item) {
+            item.selected = !item.selected;
+            const checkbox = document.getElementById(`check-${id}`);
+            if (item.selected) {
+                checkbox.classList.add('checked');
+            } else {
+                checkbox.classList.remove('checked');
+            }
+            updateUI();
+        }
+    }
+
+    function toggleSelectAll() {
+        const allSelected = cartItems.every(item => item.selected);
+        cartItems.forEach(item => {
+            item.selected = !allSelected;
+            const checkbox = document.getElementById(`check-${item.id}`);
+            if (item.selected) {
+                checkbox.classList.add('checked');
+            } else {
+                checkbox.classList.remove('checked');
+            }
+        });
+        updateUI();
+    }
+
+    function updateQty(id, delta) {
+        const item = cartItems.find(i => i.id === id);
+        if (item) {
+            item.qty = Math.max(1, item.qty + delta);
+            document.getElementById(`qty-${id}`).innerText = item.qty;
+            updateUI();
+        }
+    }
+
+    let isEditing = false;
+    function toggleEdit() {
+        isEditing = !isEditing;
+        const editBtn = document.getElementById('edit-btn');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        
+        if (isEditing) {
+            editBtn.innerText = '完成';
+            checkoutBtn.innerText = '删除已选';
+            checkoutBtn.classList.remove('bg-green-600', 'shadow-green-100');
+            checkoutBtn.classList.add('bg-red-500', 'shadow-red-100');
+            checkoutBtn.onclick = deleteSelected;
+        } else {
+            editBtn.innerText = '编辑';
+            checkoutBtn.innerText = '去结算';
+            checkoutBtn.classList.add('bg-green-600', 'shadow-green-100');
+            checkoutBtn.classList.remove('bg-red-500', 'shadow-red-100');
+            checkoutBtn.onclick = () => alert('正在前往结算页面...');
+            updateUI();
+        }
+    }
+
+    function deleteSelected() {
+        const selectedCount = cartItems.filter(i => i.selected).length;
+        if (selectedCount === 0) return;
+        
+        if (confirm(`确定要删除选中的 ${selectedCount} 件商品吗？`)) {
+            cartItems.filter(i => i.selected).forEach(item => {
+                const element = document.getElementById(`item-${item.id}`);
+                if (element) element.remove();
+            });
+            cartItems = cartItems.filter(i => !i.selected);
+            updateUI();
+            if (cartItems.length === 0) toggleEdit();
+        }
+    }
+
+    function checkout() {
+        const selectedItems = cartItems.filter(i => i.selected);
+        if (selectedItems.length === 0) {
+            alert('请先选择要结算的商品');
+            return;
+        }
+        window.location.href = 'address.html';
+    }
+
+    // 初始化 UI
+    updateUI();
+    document.getElementById('checkout-btn').onclick = checkout;
+</script>
+</body>
+</html>

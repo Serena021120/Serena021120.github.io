@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 旧物改造教程</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .tech-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-4 flex items-center gap-4 bg-white/80 backdrop-blur-md z-10">
+<a class="text-gray-800" href="index.html"><iconify-icon class="text-2xl" icon="mingcute:left-line"></iconify-icon></a>
+<h1 class="text-xl font-bold text-gray-800">旧物改造教程</h1>
+</div>
+<div class="scroll-content px-6">
+<!-- 分类选择 -->
+<div class="flex gap-3 mt-4 overflow-x-auto no-scrollbar pb-2">
+<button class="px-4 py-2 bg-green-600 text-white rounded-full text-xs font-bold whitespace-nowrap">全部</button>
+<button class="px-4 py-2 bg-gray-100 text-gray-500 rounded-full text-xs font-medium whitespace-nowrap">衣物改造</button>
+<button class="px-4 py-2 bg-gray-100 text-gray-500 rounded-full text-xs font-medium whitespace-nowrap">家具翻新</button>
+<button class="px-4 py-2 bg-gray-100 text-gray-500 rounded-full text-xs font-medium whitespace-nowrap">创意饰品</button>
+</div>
+<!-- 热门视频教程 -->
+<div class="mt-6">
+<h3 class="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-green-500" icon="mingcute:video-fill"></iconify-icon>
+                    热门视频教程
+                </h3>
+<div class="relative rounded-2xl overflow-hidden shadow-lg aspect-video mb-4">
+<img alt="DIY Tutorial Video Cover" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/ca957d5c38d346fc8e077898a21461da.jpg"/>
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30">
+<iconify-icon class="text-2xl" icon="mingcute:play-fill"></iconify-icon>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 text-white">
+<p class="text-xs font-bold">废旧牛仔裤变身潮酷托特包</p>
+<p class="text-[10px] opacity-80">虎丘路社区 · 2.4k 观看</p>
+</div>
+</div>
+</div>
+<!-- 图文教程列表 -->
+<div class="mt-8">
+<h3 class="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-green-500" icon="mingcute:book-2-fill"></iconify-icon>
+                    图文分步教程
+                </h3>
+<div class="space-y-4 pb-10">
+<div class="tech-card rounded-2xl p-3 flex gap-4">
+<img alt="DIY Step Image 1" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/4686c714fec84af390b3ff8280044a23.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">空玻璃瓶的浪漫呼吸灯</h4>
+<p class="text-[10px] text-gray-500 mt-1 line-clamp-2">只需三步，让废弃罐头瓶成为床头的温馨陪伴...</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[10px] bg-green-100 text-green-600 px-2 py-0.5 rounded">难度: 初级</span>
+<span class="text-[10px] text-gray-400">1.2k 收藏</span>
+</div>
+</div>
+</div>
+<div class="tech-card rounded-2xl p-3 flex gap-4">
+<img alt="DIY Step Image 2" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/10eee3b8dad64119a1335411538fb1c1.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">旧T恤编织环保地垫</h4>
+<p class="text-[10px] text-gray-500 mt-1 line-clamp-2">不穿的棉T恤别扔，剪成布条教你编织吸水地垫...</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[10px] bg-yellow-100 text-yellow-600 px-2 py-0.5 rounded">难度: 中级</span>
+<span class="text-[10px] text-gray-400">856 收藏</span>
+</div>
+</div>
+</div>
+<div class="tech-card rounded-2xl p-3 flex gap-4">
+<img alt="DIY Step Image 3" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/8d73cb3b89ae46359ba4f30d0b2ea0eb.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">废弃塑料瓶自动灌溉器</h4>
+<p class="text-[10px] text-gray-500 mt-1 line-clamp-2">出差在外担心绿植？教你用可乐瓶做一个...</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[10px] bg-green-100 text-green-600 px-2 py-0.5 rounded">难度: 初级</span>
+<span class="text-[10px] text-gray-400">3.5k 收藏</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 发布入口 -->
+<div class="absolute bottom-10 right-6">
+<button class="w-14 h-14 bg-green-600 text-white rounded-full shadow-lg shadow-green-200 flex items-center justify-center active:scale-95 transition-transform">
+<iconify-icon class="text-2xl" icon="mingcute:add-fill"></iconify-icon>
+</button>
+</div>
+</div>
+</body>
+</html>

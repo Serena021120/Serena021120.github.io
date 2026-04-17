@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 积分商城</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .bottom-nav { 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(15px); 
+            border-top: 1px solid #f0fdf4; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding-bottom: 20px; 
+            z-index: 50; 
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部与搜索 -->
+<div class="px-6 pt-12 bg-white/80 backdrop-blur-md z-10 border-b border-green-50">
+<div class="flex justify-between items-center mb-4">
+<h1 class="text-xl font-bold text-gray-800">低碳商城</h1>
+<div class="flex gap-4">
+<a class="text-gray-400 active:scale-90 transition-transform" href="points_detail.html"><iconify-icon class="text-xl" icon="mingcute:history-line"></iconify-icon></a>
+<a class="text-gray-400 active:scale-90 transition-transform" href="cart.html"><iconify-icon class="text-xl" icon="mingcute:shopping-cart-2-line"></iconify-icon></a>
+</div>
+</div>
+<div class="flex gap-3 mb-4">
+<div class="flex-1 bg-gray-100 rounded-xl flex items-center px-4 py-2 text-sm text-gray-400 gap-2 border border-gray-50">
+<iconify-icon icon="mingcute:search-2-line"></iconify-icon>
+<input class="bg-transparent border-none outline-none flex-1 text-xs" placeholder="搜索低碳好物" type="text"/>
+</div>
+<button class="bg-green-50 text-green-600 px-3 rounded-xl active:scale-95 transition-transform"><iconify-icon icon="mingcute:filter-line"></iconify-icon></button>
+</div>
+<!-- 业务切换 -->
+<div class="flex">
+<button class="flex-1 py-3 text-xs font-bold text-green-600 border-b-2 border-green-600" id="mode-mall" onclick="switchMode('mall')">官方商城</button>
+<button class="flex-1 py-3 text-xs font-medium text-gray-500 border-b-2 border-transparent" id="mode-trade" onclick="switchMode('trade')">闲置交易</button>
+</div>
+</div>
+<div class="scroll-content">
+<!-- 积分卡片与分类 (通用部分) -->
+<div class="px-6 mt-6">
+<div class="bg-gradient-to-br from-green-700 to-green-900 rounded-3xl p-6 text-white shadow-xl shadow-green-100 relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full"></div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-green-100 text-xs opacity-80">可用碳积分</p>
+<p class="text-3xl font-black mt-1 tracking-tight">1,286 <span class="text-xs text-green-400 font-bold">g</span></p>
+</div>
+<a class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-xs font-bold backdrop-blur-sm transition-all" href="points_detail.html">积分明细</a>
+</div>
+</div>
+</div>
+<!-- 分类图标导航 -->
+<div class="px-6 mt-6 flex gap-4 overflow-x-auto no-scrollbar" id="category-nav">
+<div class="flex-shrink-0 flex flex-col items-center gap-2 category-item" data-mode="mall" onclick="switchMode('mall')">
+<div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center border border-green-100 shadow-sm cursor-pointer transition-all active:scale-95" id="cat-icon-mall">
+<iconify-icon class="text-xl" icon="mingcute:grid-line"></iconify-icon>
+</div>
+<span class="text-[10px] font-bold text-green-700" id="cat-text-mall">全部分类</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2 category-item" data-mode="daily" onclick="switchMode('daily')">
+<div class="w-12 h-12 bg-white text-gray-400 rounded-2xl flex items-center justify-center border border-gray-50 cursor-pointer transition-all active:scale-95" id="cat-icon-daily">
+<iconify-icon class="text-xl" icon="mingcute:gift-line"></iconify-icon>
+</div>
+<span class="text-[10px] text-gray-500" id="cat-text-daily">生活百货</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2 category-item" data-mode="coupon" onclick="switchMode('coupon')">
+<div class="w-12 h-12 bg-white text-gray-400 rounded-2xl flex items-center justify-center border border-gray-50 cursor-pointer transition-all active:scale-95" id="cat-icon-coupon">
+<iconify-icon class="text-xl" icon="mingcute:ticket-line"></iconify-icon>
+</div>
+<span class="text-[10px] text-gray-500" id="cat-text-coupon">卡券中心</span>
+</div>
+<a class="flex-shrink-0 flex flex-col items-center gap-2" href="donation.html">
+<div class="w-12 h-12 bg-white text-gray-400 rounded-2xl flex items-center justify-center border border-gray-50 transition-all active:scale-95">
+<iconify-icon class="text-xl" icon="mingcute:service-line"></iconify-icon>
+</div>
+<span class="text-[10px] text-gray-500">公益捐赠</span>
+</a>
+</div>
+<!-- 官方商城内容 -->
+<div id="mall-content">
+<!-- 商品网格 -->
+<div class="px-6 mt-6 grid grid-cols-2 gap-4 pb-20">
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<div class="relative">
+<img alt="Huqiu District Custom Wheat Straw Travel Cup Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/86e2efdf39eb451d9fe2041aa82208e1.jpg"/>
+<span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] px-2 py-1 rounded-full font-bold">低碳推荐</span>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<a href="product_detail.html?id=cup">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">虎丘综改区定制小麦秸秆随行杯</h4>
+</a>
+<div class="mt-auto pt-3 flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">800</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=cup">立即兑换</a>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<a href="product_detail.html?id=detergent">
+<img alt="Green Phosphate-free Concentrated Laundry Detergent 1kg Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/82e4de37f7d04b9db01db0c854f6b4bd.jpg"/>
+</a>
+<div class="p-3 flex-1 flex flex-col">
+<a href="product_detail.html?id=detergent">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">绿色无磷浓缩洗衣液 1kg</h4>
+</a>
+<div class="mt-auto pt-3 flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">1200</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=detergent">立即兑换</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 生活百货内容 (默认隐藏) -->
+<div class="hidden" id="daily-content">
+<div class="px-6 mt-6 grid grid-cols-2 gap-4 pb-20">
+<!-- 可降解垃圾袋 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<div class="relative">
+<img alt="Biodegradable thickened trash bags Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/84825441947d46c8858f6bad6b8f8676.jpg"/>
+<span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] px-2 py-1 rounded-full font-bold">环保必备</span>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<a href="product_detail.html?id=bags">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">可降解加厚垃圾袋 50只装</h4>
+</a>
+<div class="mt-auto pt-3">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">300</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">库存: 充足</p>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=bags">立即兑换</a>
+</div>
+</div>
+<!-- 环保餐具套装 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<img alt="Portable stainless steel eco-friendly tableware set Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/2dbbaea8f5014d87b1972c8d37abeb9a.jpg"/>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">便携式不锈钢环保餐具三件套</h4>
+<div class="mt-auto pt-3">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">500</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">库存: 28件</p>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=tableware">立即兑换</a>
+</div>
+</div><!-- 无磷洗衣液 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<a href="product_detail.html?id=detergent">
+<img alt="Green Phosphate-free Concentrated Laundry Detergent 1kg Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/f96622380ce34bd0ac723a03fdda3cf7.jpg"/>
+</a>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">绿色无磷浓缩洗衣液 1kg</h4>
+<div class="mt-auto pt-3">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">1200</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">库存: 28</p>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=detergent">立即兑换</a>
+</div>
+</div>
+<!-- 环保洗洁精 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<img alt="Natural plant-based dish soap Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/b673154650a841d4be1aac722201922d.jpg"/>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">植萃天然护手洗洁精 500ml</h4>
+<div class="mt-auto pt-3">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">650</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">库存: 充足</p>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=soap">立即兑换</a>
+</div>
+</div>
+<!-- 帆布袋 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<img alt="Reusable Shopping Bag Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/ae79600b1f83490795dff111bc4ef455.jpg"/>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">有机棉简约环保购物袋</h4>
+<div class="mt-auto pt-3">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">450</span>
+<span class="text-[10px] text-green-400 font-bold uppercase">Points</span>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">库存: 15件</p>
+</div>
+<a class="w-full bg-green-600 text-white text-xs text-center font-bold py-2 rounded-lg mt-2 active:scale-95 transition-all" href="product_detail.html?id=bags">立即兑换</a>
+</div>
+</div></div>
+</div>
+<!-- 卡券中心内容 (默认隐藏) -->
+<div class="hidden" id="coupon-content">
+<div class="px-6 mt-6 grid grid-cols-1 gap-4 pb-20">
+<!-- 社区超市优惠券 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex items-center p-3 gap-4">
+<img alt="Supermarket Coupon Image" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/61a5bd0cd840466d90360333e51b8fb6.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">万家社区超市 10元代金券</h4>
+<p class="text-[10px] text-gray-400 mt-1">有效期至: 2026-12-31</p>
+<p class="text-[10px] text-orange-500 mt-1">满50元可用 | 全场通用</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">1000</span>
+<span class="text-[10px] text-green-400 font-bold">Points</span>
+</div>
+<a class="bg-green-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition-all" href="product_detail.html">立即兑换</a>
+</div>
+</div>
+</div>
+<!-- 洗衣店折扣券 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex items-center p-3 gap-4">
+<img alt="Laundry Coupon Image" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/f06f308a2c5c49749b305f1990735ac2.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">洁净洗衣店 8.5折洗护券</h4>
+<p class="text-[10px] text-gray-400 mt-1">有效期至: 2026-06-30</p>
+<p class="text-[10px] text-orange-500 mt-1">仅限衣物干洗 | 不限金额</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">500</span>
+<span class="text-[10px] text-green-400 font-bold">Points</span>
+</div>
+<a class="bg-green-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition-all" href="product_detail.html">立即兑换</a>
+</div>
+</div>
+</div>
+<!-- 绿色餐饮抵扣券 -->
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex items-center p-3 gap-4">
+<img alt="Dining Voucher Image" class="w-20 h-20 rounded-xl object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/24175a7c755744b99591c757205596d6.jpg"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">素食工坊 20元抵扣券</h4>
+<p class="text-[10px] text-gray-400 mt-1">有效期至: 2026-05-31</p>
+<p class="text-[10px] text-orange-500 mt-1">到店消费满100元可用</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-baseline gap-1">
+<span class="text-green-600 font-black text-lg">1800</span>
+<span class="text-[10px] text-green-400 font-bold">Points</span>
+</div>
+<a class="bg-green-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition-all" href="product_detail.html">立即兑换</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 闲置交易内容 (默认隐藏) -->
+<div class="hidden" id="trade-content">
+<div class="px-6 mt-6 flex justify-between items-center mb-4">
+<h3 class="text-sm font-bold text-gray-800">邻里闲置</h3>
+<a class="text-[10px] text-green-600 font-bold flex items-center gap-1" href="olditem.html">
+<iconify-icon icon="mingcute:magic-1-fill"></iconify-icon> 旧物改造教程
+        </a>
+</div>
+<div class="px-6 grid grid-cols-2 gap-4 pb-20">
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<img alt="Second Hand Book Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/52126b211c534651871d5b628a39537a.jpg"/>
+<div class="p-3">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">九成新《低碳生活指南》</h4>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-orange-500 font-black text-sm">¥ 5.00</span>
+<span class="text-[10px] text-gray-400">虎丘路社区</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-green-50 overflow-hidden shadow-sm flex flex-col">
+<img alt="Pot Plant Image" class="w-full h-36 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/93560552354541d0947e5290f87807b3.jpg"/>
+<div class="p-3">
+<h4 class="text-sm font-bold text-gray-800 line-clamp-2 leading-tight">自家培育薄荷盆栽</h4>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-green-600 font-bold text-[10px]">积分换/自提</span>
+<span class="text-orange-500 font-black text-sm">¥ 0.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 发布悬浮按钮 -->
+<div class="fixed bottom-24 right-6 z-30">
+<button class="w-14 h-14 bg-orange-500 text-white rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+<iconify-icon class="text-3xl" icon="mingcute:add-fill"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+<!-- 底部导航 -->
+<div class="bottom-nav">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:home-5-fill"></iconify-icon>
+<span class="text-[10px]">首页</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="action.html">
+<iconify-icon class="text-2xl" icon="mingcute:dot-grid-fill"></iconify-icon>
+<span class="text-[10px]">记录</span>
+</a>
+<div class="relative -top-6">
+<a class="w-14 h-14 bg-green-600 rounded-full border-[6px] border-white shadow-lg flex items-center justify-center text-white active:scale-90 transition-transform" href="scan.html">
+<iconify-icon class="text-2xl" icon="mingcute:scan-2-line"></iconify-icon>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 text-green-600" href="mall.html">
+<iconify-icon class="text-2xl" icon="mingcute:store-2-fill"></iconify-icon>
+<span class="text-[10px] font-bold">商城</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-fill"></iconify-icon>
+<span class="text-[10px]">我的</span>
+</a>
+</div>
+<script>
+        function switchMode(mode) {
+            const tabs = ['mall', 'daily', 'coupon', 'trade'];
+            // 顶部导航按钮
+            const topButtons = {
+                'mall': document.getElementById('mode-mall'),
+                'trade': document.getElementById('mode-trade')
+            };
+            const contents = {
+                'mall': document.getElementById('mall-content'),
+                'daily': document.getElementById('daily-content'),
+                'coupon': document.getElementById('coupon-content'),
+                'trade': document.getElementById('trade-content')
+            };
+            
+            // 分类图标元素
+            const catIcons = {
+                'mall': document.getElementById('cat-icon-mall'),
+                'daily': document.getElementById('cat-icon-daily'),
+                'coupon': document.getElementById('cat-icon-coupon')
+            };
+            const catTexts = {
+                'mall': document.getElementById('cat-text-mall'),
+                'daily': document.getElementById('cat-text-daily'),
+                'coupon': document.getElementById('cat-text-coupon')
+            };
+
+            // 确定当前哪个顶部标签处于激活状态
+            // 当选择 mall, daily, coupon 时，'官方商城' 激活；当选择 trade 时，'闲置交易' 激活
+            const activeTopTab = (mode === 'trade') ? 'trade' : 'mall';
+
+            // 更新顶部按钮样式
+            Object.keys(topButtons).forEach(tabKey => {
+                if (tabKey === activeTopTab) {
+                    topButtons[tabKey].classList.add('text-green-600', 'border-green-600', 'font-bold');
+                    topButtons[tabKey].classList.remove('text-gray-500', 'border-transparent', 'font-medium');
+                } else {
+                    topButtons[tabKey].classList.remove('text-green-600', 'border-green-600', 'font-bold');
+                    topButtons[tabKey].classList.add('text-gray-500', 'border-transparent', 'font-medium');
+                }
+            });
+
+            // 更新内容显示和分类图标样式
+            tabs.forEach(tab => {
+                if (tab === mode) {
+                    // 显示内容
+                    contents[tab].classList.remove('hidden');
+                    
+                    // 更新分类图标 (如果存在)
+                    if (catIcons[tab]) {
+                        catIcons[tab].classList.add('bg-green-50', 'text-green-600', 'border-green-100');
+                        catIcons[tab].classList.remove('bg-white', 'text-gray-400', 'border-gray-50');
+                        catTexts[tab].classList.add('font-bold', 'text-green-700');
+                        catTexts[tab].classList.remove('text-gray-500');
+                    }
+                } else {
+                    // 隐藏内容
+                    contents[tab].classList.add('hidden');
+
+                    // 还原分类图标 (如果存在)
+                    if (catIcons[tab]) {
+                        catIcons[tab].classList.remove('bg-green-50', 'text-green-600', 'border-green-100');
+                        catIcons[tab].classList.add('bg-white', 'text-gray-400', 'border-gray-50');
+                        catTexts[tab].classList.remove('font-bold', 'text-green-700');
+                        catTexts[tab].classList.add('text-gray-500');
+                    }
+                }
+            });
+
+            // 闲置交易下隐藏分类导航和积分卡片
+            const commonHeader = document.querySelector('.scroll-content > div:first-child');
+            const categoryNav = document.getElementById('category-nav');
+            if (mode === 'trade') {
+                commonHeader.classList.add('hidden');
+                categoryNav.classList.add('hidden');
+            } else {
+                commonHeader.classList.remove('hidden');
+                categoryNav.classList.remove('hidden');
+            }
+        }
+        
+        // 处理 URL 参数切换 tab
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tab = urlParams.get('tab');
+            if (['mall', 'daily', 'coupon', 'trade'].includes(tab)) {
+                switchMode(tab);
+            }
+        }
+    </script></div></body></html>

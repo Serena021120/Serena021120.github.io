@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 特色功能</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f8fafc; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #F8FAFC; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .bottom-nav { 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border-top: 1px solid #e2e8f0; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding-bottom: 20px; 
+            z-index: 50; 
+            flex-shrink: 0; 
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-4 bg-white z-10 flex items-center justify-between">
+<h1 class="text-xl font-bold text-gray-800">特色专区</h1>
+<a class="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full" href="index.html">
+<iconify-icon class="text-xl" icon="mingcute:close-line"></iconify-icon>
+</a>
+</div>
+<div class="scroll-content">
+<!-- 业务快速跳转 -->
+<div class="px-6 mt-4 flex gap-4 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 bg-green-500 text-white px-6 py-2 rounded-full text-xs font-bold" onclick="showSection(0)">每日挑战</button>
+<button class="flex-shrink-0 bg-gray-100 text-gray-500 px-6 py-2 rounded-full text-xs font-medium" onclick="showSection(1)">旧物改造</button>
+<button class="flex-shrink-0 bg-gray-100 text-gray-500 px-6 py-2 rounded-full text-xs font-medium" onclick="showSection(2)">排行榜</button>
+</div>
+<div class="feature-section" id="section-0">
+<!-- 社区低碳任务 -->
+<div class="px-6 mt-4">
+<div class="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-base font-bold text-gray-800">今日低碳任务</h2>
+<span class="text-xs text-gray-400">已完成 1/3</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-green-50 text-green-500 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-xl" icon="mingcute:walk-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h4 class="text-xs font-bold">步行满 5000 步</h4>
+<div class="w-full bg-gray-100 h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-green-500 h-full w-[80%]"></div>
+</div>
+</div>
+<span class="text-[10px] text-green-600 font-bold">+10 积分</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-xl" icon="mingcute:recycle-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h4 class="text-xs font-bold">智能柜垃圾投放 1 次</h4>
+<div class="w-full bg-gray-100 h-1.5 rounded-full mt-1"></div>
+</div>
+<a class="bg-blue-600 text-white text-[10px] px-3 py-1 rounded-full" href="action.html">去完成</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 低碳地图入口 -->
+<div class="px-6 mt-6">
+<div class="relative bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm h-40">
+<img alt="Community Map" class="w-full h-full object-cover opacity-50" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/4027d5082d7b4952bc31e15158a35546.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-green-600/80 to-transparent p-6 flex flex-col justify-center">
+<h3 class="text-white font-bold text-lg">低碳社区地图</h3>
+<p class="text-white/80 text-xs mt-1">查找周边的智能回收站、共享工具站</p>
+<a class="bg-white text-green-600 w-fit px-4 py-2 rounded-xl text-xs font-bold mt-4 shadow-lg text-center" href="map.html">立即进入</a>
+</div>
+</div>
+</div>
+</div>
+<div class="feature-section hidden" id="section-1">
+<!-- 旧物改造教程 -->
+<div class="px-6 mt-6 mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-base font-bold text-gray-800">旧物改造教程</h2>
+<span class="text-xs text-blue-500 font-medium">查看分类</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<div class="relative rounded-2xl overflow-hidden aspect-video">
+<img alt="DIY Video 1" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/ad6f0a25ccb5400596f5d7df4bb4424d.jpg"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<iconify-icon class="text-white text-3xl" icon="mingcute:play-fill"></iconify-icon>
+</div>
+<span class="absolute bottom-1 right-1 bg-black/50 text-white text-[8px] px-1 rounded">03:45</span>
+</div>
+<h4 class="text-xs font-bold text-gray-800 line-clamp-1">塑料瓶秒变家庭自动浇水神器</h4>
+<p class="text-[10px] text-gray-400">#废旧利用 #园艺</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="relative rounded-2xl overflow-hidden aspect-video">
+<img alt="DIY Video 2" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/40020363e10d43bcbe2d7efa82a9181b.jpg"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<iconify-icon class="text-white text-3xl" icon="mingcute:play-fill"></iconify-icon>
+</div>
+<span class="absolute bottom-1 right-1 bg-black/50 text-white text-[8px] px-1 rounded">05:12</span>
+</div>
+<h4 class="text-xs font-bold text-gray-800 line-clamp-1">旧牛仔裤改造时尚收纳挂袋</h4>
+<p class="text-[10px] text-gray-400">#手工DIY #环保生活</p>
+</div>
+</div>
+<button class="w-full bg-blue-500 text-white py-4 rounded-2xl font-bold shadow-lg shadow-blue-100 mt-6">预约社区工坊</button>
+</div>
+</div>
+<div class="feature-section hidden" id="section-2">
+<!-- 低碳排行榜 -->
+<div class="px-6 mt-6">
+<div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-5 text-white">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-base font-bold">低碳先锋榜 (周)</h2>
+<div class="flex gap-2">
+<span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">月榜</span>
+<iconify-icon class="text-yellow-400 text-xl" icon="mingcute:trophy-fill"></iconify-icon>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 bg-white/10 p-2 rounded-xl">
+<span class="w-5 text-center font-black text-yellow-400">1</span>
+<img alt="Rank 1" class="w-8 h-8 rounded-full border-2 border-yellow-400" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/615439c7e59c43f49384bb29762df7d7.jpg"/>
+<span class="flex-1 text-xs font-bold truncate">张*华 (虎丘路2号)</span>
+<span class="text-xs font-bold">4,280g</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 p-2 rounded-xl">
+<span class="w-5 text-center font-black text-gray-300">2</span>
+<img alt="Rank 2" class="w-8 h-8 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/42628f192460488981f4d89b96bde3fb.jpg"/>
+<span class="flex-1 text-xs font-medium truncate">李*强 (曹弄15号)</span>
+<span class="text-xs font-bold">3,950g</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 p-2 rounded-xl">
+<span class="w-5 text-center font-black text-orange-400">3</span>
+<img alt="Rank 3" class="w-8 h-8 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/45093191dd714b3a8dd32a746e6cb9e2.jpg"/>
+<span class="flex-1 text-xs font-medium truncate">王*丽 (观景12号)</span>
+<span class="text-xs font-bold">3,720g</span>
+</div>
+</div>
+<div class="mt-6 p-4 bg-white/10 rounded-2xl flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold">您的排名：24</span>
+<span class="text-[10px] text-white/60">距前一名还差 15g</span>
+</div>
+<button class="bg-yellow-400 text-indigo-900 text-[10px] font-bold px-3 py-1 rounded-full">分享排名</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部导航 -->
+<div class="bottom-nav">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:home-5-fill"></iconify-icon>
+<span class="text-[10px]">首页</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="action.html">
+<iconify-icon class="text-2xl" icon="mingcute:dot-grid-fill"></iconify-icon>
+<span class="text-[10px]">记录</span>
+</a>
+<div class="relative -top-6">
+<a class="w-14 h-14 bg-green-500 rounded-full border-[6px] border-white shadow-lg flex items-center justify-center text-white active:scale-90 transition-transform" href="scan.html">
+<iconify-icon class="text-2xl" icon="mingcute:scan-2-line"></iconify-icon>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="mall.html">
+<iconify-icon class="text-2xl" icon="mingcute:store-2-fill"></iconify-icon>
+<span class="text-[10px]">商城</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-fill"></iconify-icon>
+<span class="text-[10px]">我的</span>
+</a>
+</div>
+</div>
+<script>
+    function showSection(index) {
+        document.querySelectorAll('.feature-section').forEach(s => s.classList.add('hidden'));
+        document.getElementById('section-' + index).classList.remove('hidden');
+        
+        // 更新按钮样式
+        const buttons = document.querySelectorAll('.scroll-content > div:first-child button');
+        buttons.forEach((btn, i) => {
+            if(i === index) {
+                btn.classList.add('bg-green-500', 'text-white', 'font-bold');
+                btn.classList.remove('bg-gray-100', 'text-gray-500', 'font-medium');
+            } else {
+                btn.classList.remove('bg-green-500', 'text-white', 'font-bold');
+                btn.classList.add('bg-gray-100', 'text-gray-500', 'font-medium');
+            }
+        });
+    }
+
+    // 初始化检查 URL 参数
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (tab !== null) {
+        showSection(parseInt(tab));
+    }
+</script>
+</body>
+</html>

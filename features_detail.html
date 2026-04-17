@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 特色功能详情</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .feature-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid #f0fdf4; }
+        .feature-card:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-4 flex items-center gap-4 bg-white/80 backdrop-blur-md z-10">
+<a class="text-gray-800" href="index.html"><iconify-icon class="text-2xl" icon="mingcute:left-line"></iconify-icon></a>
+<h1 class="text-xl font-bold text-gray-800">特色功能详情</h1>
+</div>
+<div class="scroll-content px-6 pt-4">
+<!-- 搜索框 -->
+<div class="bg-gray-100 rounded-2xl flex items-center px-4 py-3 gap-3 mb-6">
+<iconify-icon class="text-gray-400" icon="mingcute:search-2-line"></iconify-icon>
+<input class="bg-transparent border-none outline-none text-sm w-full" placeholder="搜索您需要的功能" type="text"/>
+</div>
+<!-- 功能网格 -->
+<div class="grid grid-cols-2 gap-4 pb-10">
+<a class="feature-card bg-green-50 p-5 rounded-3xl flex flex-col gap-4" href="smart_recycle.html">
+<div class="w-12 h-12 bg-white text-green-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:recycle-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">智能回收</h4>
+<p class="text-[10px] text-gray-500 mt-1">精准投递·积分秒到</p>
+</div>
+</a>
+<a class="feature-card bg-emerald-50 p-5 rounded-3xl flex flex-col gap-4" href="mall.html">
+<div class="w-12 h-12 bg-white text-emerald-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:shopping-bag-3-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">积分商城</h4>
+<p class="text-[10px] text-gray-500 mt-1">低碳好物·免费兑换</p>
+</div>
+</a>
+<a class="feature-card bg-lime-50 p-5 rounded-3xl flex flex-col gap-4" href="olditem.html">
+<div class="w-12 h-12 bg-white text-lime-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:magic-1-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">旧物改造</h4>
+<p class="text-[10px] text-gray-500 mt-1">变废为宝·创意生活</p>
+</div>
+</a>
+<a class="feature-card bg-cyan-50 p-5 rounded-3xl flex flex-col gap-4" href="ranking.html">
+<div class="w-12 h-12 bg-white text-cyan-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:chart-bar-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">减碳榜单</h4>
+<p class="text-[10px] text-gray-500 mt-1">邻里竞技·争当先锋</p>
+</div>
+</a>
+<a class="feature-card bg-teal-50 p-5 rounded-3xl flex flex-col gap-4" href="group.html">
+<div class="w-12 h-12 bg-white text-teal-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:group-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">低碳小组</h4>
+<p class="text-[10px] text-gray-500 mt-1">组团减碳·快乐加倍</p>
+</div>
+</a>
+<a class="feature-card bg-orange-50 p-5 rounded-3xl flex flex-col gap-4" href="challenge.html">
+<div class="w-12 h-12 bg-white text-[#8B4513] rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:target-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">每日挑战</h4>
+<p class="text-[10px] text-gray-500 mt-1">坚持打卡·养成习惯</p>
+</div>
+</a>
+<a class="feature-card bg-sky-50 p-5 rounded-3xl flex flex-col gap-4" href="map.html">
+<div class="w-12 h-12 bg-white text-sky-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:map-pin-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">低碳地图</h4>
+<p class="text-[10px] text-gray-500 mt-1">周边设施·一键导航</p>
+</div>
+</a>
+<a class="feature-card bg-purple-50 p-5 rounded-3xl flex flex-col gap-4" href="feedback.html">
+<div class="w-12 h-12 bg-white text-purple-600 rounded-2xl flex items-center justify-center shadow-sm">
+<iconify-icon class="text-2xl" icon="mingcute:message-4-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">反馈建议</h4>
+<p class="text-[10px] text-gray-500 mt-1">倾听心声·共建家园</p>
+</div>
+</a>
+</div>
+</div>
+</div>
+</body>
+</html>
