@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 智能回收操作</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f8fafc; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #22c55e 50%, transparent 100%);
+            animation: scan 2s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-4 flex items-center gap-4 bg-white/80 backdrop-blur-md z-10">
+<a class="text-gray-800" href="index.html"><iconify-icon class="text-2xl" icon="mingcute:left-line"></iconify-icon></a>
+<h1 class="text-xl font-bold text-gray-800">智能回收操作</h1>
+</div>
+<div class="scroll-content">
+<!-- 扫描引导 -->
+<div class="px-6 py-6">
+<div class="bg-gray-900 rounded-3xl aspect-square relative overflow-hidden flex flex-col items-center justify-center border-4 border-green-500/20 shadow-2xl">
+<img alt="Recycle Machine Scanning Area" class="w-full h-full object-cover opacity-60" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/47073aaf70d34e6496f2360b65776d93.jpg"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-12">
+<div class="w-full aspect-square border-2 border-dashed border-green-500 rounded-2xl relative overflow-hidden">
+<div class="scan-line absolute w-full z-10"></div>
+</div>
+</div>
+<div class="absolute bottom-6 left-0 right-0 text-center">
+<p class="text-white text-xs font-bold px-4">请将手机靠近回收柜二维码或扫描投递口</p>
+</div>
+</div>
+</div>
+<!-- 回收柜状态 -->
+<div class="px-6 mt-2">
+<div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-xl" icon="mingcute:location-fill"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-gray-800">虎丘路2号楼回收点</h4>
+<p class="text-[10px] text-gray-400">距离您 15m · 运行正常</p>
+</div>
+</div>
+<span class="bg-green-100 text-green-600 text-[10px] px-2 py-0.5 rounded font-bold">已连接</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-gray-50 p-4 rounded-2xl flex flex-col items-center gap-3 border border-transparent active:border-green-500 active:bg-green-50 transition-all">
+<iconify-icon class="text-3xl text-gray-400" icon="mingcute:box-3-fill"></iconify-icon>
+<span class="text-xs font-bold text-gray-700">可回收物</span>
+</button>
+<button class="bg-gray-50 p-4 rounded-2xl flex flex-col items-center gap-3 border border-transparent active:border-green-500 active:bg-green-50 transition-all">
+<iconify-icon class="text-3xl text-gray-400" icon="mingcute:battery-fill"></iconify-icon>
+<span class="text-xs font-bold text-gray-700">有害垃圾</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 温馨提示 -->
+<div class="px-6 mt-6 pb-32">
+<div class="bg-blue-50 rounded-2xl p-4 border border-blue-100 flex gap-3">
+<iconify-icon class="text-blue-500 text-lg flex-shrink-0" icon="mingcute:information-line"></iconify-icon>
+<div>
+<h5 class="text-xs font-bold text-blue-800">回收贴士</h5>
+<div class="text-[10px] text-blue-600 mt-2 space-y-1.5 leading-relaxed">
+<p>• 空瓶请倒掉余液，如有瓶盖请尽量分离后投放。</p>
+<p>• 纸箱纸盒请压扁后再投入，避免占用过多空间。</p>
+<p>• 金属罐及玻璃瓶请先简单清洗，保持干燥状态。</p>
+<p>• 织物类请洗净晾干，并用塑料袋简单包好。</p>
+<p>• 每个合格回收件可获得 1-5g 不等的碳积分奖励。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 确认投递 -->
+<div class="absolute bottom-10 left-6 right-6">
+<button class="w-full bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-green-100 active:scale-95 transition-transform">
+                一键开启投递口
+            </button>
+</div>
+</div>
+</body>
+</html>

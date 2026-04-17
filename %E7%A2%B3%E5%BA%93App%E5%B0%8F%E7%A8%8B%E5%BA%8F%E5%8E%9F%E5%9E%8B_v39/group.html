@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 我的低碳小组</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f0fdf4; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .group-banner { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="group-banner px-6 pt-12 pb-8 text-white relative">
+<div class="flex items-center gap-4 mb-6">
+<a class="text-white" href="profile.html"><iconify-icon class="text-2xl" icon="mingcute:left-line"></iconify-icon></a>
+<h1 class="text-xl font-bold">我的低碳小组</h1>
+</div>
+<div class="flex bg-white/20 backdrop-blur-md p-4 rounded-2xl items-center gap-4 border border-white/20">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-green-600">
+<iconify-icon class="text-3xl" icon="mingcute:group-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h2 class="text-sm font-bold">虎丘路2号楼减碳先锋队</h2>
+<p class="text-[10px] opacity-80 mt-1">成员: 12人 · 本月减碳: 156kg</p>
+</div>
+<iconify-icon icon="mingcute:right-line"></iconify-icon>
+</div>
+</div>
+<div class="scroll-content px-6 pt-6">
+<!-- 组内排行 -->
+<div class="mb-8">
+<h3 class="text-sm font-bold text-gray-800 mb-4 flex justify-between items-center">
+<span>小组活跃贡献</span>
+<span class="text-[10px] text-gray-400 font-normal">周榜</span>
+</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-gray-400 w-4 text-center">1</span>
+<img alt="Group Member 1" class="w-8 h-8 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/5db08c5847404e54bf7af18eb66f0857.jpg"/>
+<span class="text-xs font-medium text-gray-700 flex-1">苏小碳 (我)</span>
+<span class="text-xs font-bold text-green-600">15.8kg</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-gray-400 w-4 text-center">2</span>
+<img alt="Group Member 2" class="w-8 h-8 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/3789533849dc4ae697881b7bd0aae719.jpg"/>
+<span class="text-xs font-medium text-gray-700 flex-1">王大叔</span>
+<span class="text-xs font-bold text-green-600">12.4kg</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-gray-400 w-4 text-center">3</span>
+<img alt="Group Member 3" class="w-8 h-8 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-17/e8a5d9944936441ab4439f6bd4e372ba.jpg"/>
+<span class="text-xs font-medium text-gray-700 flex-1">陈阿姨</span>
+<span class="text-xs font-bold text-green-600">11.2kg</span>
+</div>
+</div>
+</div>
+<!-- 小组活动 -->
+<div class="mb-8">
+<h3 class="text-sm font-bold text-gray-800 mb-4">进行中的小组任务</h3>
+<div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 mb-4">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-gray-700">全员公共交通出行一周</span>
+<span class="text-[10px] bg-green-100 text-green-600 px-2 py-0.5 rounded font-bold">奖励 +50</span>
+</div>
+<div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-green-500 rounded-full"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-gray-400">进行中 (9/12)</span>
+<span class="text-[10px] text-gray-400">剩余 2天</span>
+</div>
+</div>
+</div>
+<!-- 探索小组 -->
+<div class="pb-10">
+<h3 class="text-sm font-bold text-gray-800 mb-4">发现更多小组</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-blue-50 rounded-2xl border border-blue-100">
+<h4 class="text-xs font-bold text-blue-800">树山生态骑行社</h4>
+<p class="text-[10px] text-blue-600 mt-1">成员: 156</p>
+<button class="mt-3 w-full bg-blue-600 text-white text-[10px] font-bold py-1.5 rounded-lg">申请加入</button>
+</div>
+<div class="p-4 bg-purple-50 rounded-2xl border border-purple-100">
+<h4 class="text-xs font-bold text-purple-800">旧物创意工作坊</h4>
+<p class="text-[10px] text-purple-600 mt-1">成员: 89</p>
+<button class="mt-3 w-full bg-purple-600 text-white text-[10px] font-bold py-1.5 rounded-lg">申请加入</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
