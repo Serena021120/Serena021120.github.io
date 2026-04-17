@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>碳库App - 低碳记录</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+<style>
+        @font-face {
+            font-family: 'PingFang';
+            src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f8fafc; margin: 0; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .scroll-content { flex: 1; overflow-y: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-content::-webkit-scrollbar { display: none; }
+        .bottom-nav { 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border-top: 1px solid #e2e8f0; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding-bottom: 20px; 
+            z-index: 50; 
+        }
+        .chart-container { width: 100%; height: 200px; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 头部 -->
+<div class="px-6 pt-12 pb-2 bg-white flex justify-between items-center z-10">
+<h1 class="text-xl font-bold text-gray-800">行为记录</h1>
+<a class="bg-gray-100 p-2 rounded-full active:scale-90 transition-transform" href="calendar.html"><iconify-icon class="text-lg" icon="mingcute:calendar-line"></iconify-icon></a>
+</div>
+<div class="scroll-content">
+<!-- 数据概览 -->
+<div class="px-6 mt-4">
+<div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-6 text-white shadow-lg shadow-green-200">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-green-100 text-xs font-medium">累计减碳量 (CO₂)</p>
+<h2 class="text-3xl font-black mt-1">42.8 <span class="text-lg">kg</span></h2>
+</div>
+<a class="bg-white/20 p-2 rounded-xl backdrop-blur-md active:scale-95 transition-transform" href="network.html">
+<iconify-icon class="text-2xl" icon="mingcute:radar-line"></iconify-icon>
+</a>
+</div>
+<div class="flex gap-4 mt-6 border-t border-white/10 pt-4">
+<div class="flex-1">
+<p class="text-green-100 text-[10px]">今日获得积分</p>
+<p class="font-bold text-lg">+125</p>
+</div>
+<div class="flex-1 border-l border-white/10 pl-4">
+<p class="text-green-100 text-[10px]">本月打卡</p>
+<p class="font-bold text-lg">17 <span class="text-xs">天</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- 快速记录入口 -->
+<div class="px-6 -mt-8 flex justify-center relative z-20">
+<div class="flex flex-col items-center gap-2">
+<button class="w-20 h-20 bg-green-500 text-white rounded-full shadow-2xl shadow-green-400/50 flex items-center justify-center active:scale-95 transition-all border-4 border-white" onclick="openRecycling()">
+<iconify-icon class="text-4xl" icon="mingcute:add-line"></iconify-icon>
+</button>
+<span class="text-xs font-bold text-green-600 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm">记录低碳行为</span>
+</div>
+</div>
+<!-- 趋势图表 -->
+<div class="px-6 mt-6">
+<div class="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-sm font-bold text-gray-800">近七日减碳趋势</h3>
+<span class="text-[10px] text-gray-400">单位：g</span>
+</div>
+<div class="chart-container" id="trendChart"></div>
+</div>
+</div>
+<!-- 记录分类选择 -->
+<div class="px-6 mt-8 flex gap-4 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 bg-green-500 text-white px-6 py-2 rounded-full text-xs font-bold shadow-md shadow-green-100">全部</button>
+<button class="flex-shrink-0 bg-gray-100 text-gray-500 px-6 py-2 rounded-full text-xs font-medium">自动同步</button>
+<button class="flex-shrink-0 bg-gray-100 text-gray-500 px-6 py-2 rounded-full text-xs font-medium">手动申报</button>
+</div>
+<!-- 记录列表 -->
+<div class="px-6 mt-4 space-y-4 pb-20">
+<div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-100">
+<div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-2xl" icon="mingcute:recycle-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">智能垃圾分类投放</h4>
+<p class="text-[10px] text-gray-400">2026.04.17 08:32 · 虎丘路3号回收柜</p>
+</div>
+<div class="text-right">
+<p class="text-green-600 font-bold text-sm">+25</p>
+<p class="text-[10px] text-blue-500 bg-blue-50 px-2 py-0.5 rounded-full mt-1">IoT同步</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-100">
+<div class="w-12 h-12 bg-green-50 text-green-500 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-2xl" icon="mingcute:walk-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">绿色步行达标</h4>
+<p class="text-[10px] text-gray-400">2026.04.16 21:05 · 微信运动步数</p>
+</div>
+<div class="text-right">
+<p class="text-green-600 font-bold text-sm">+50</p>
+<p class="text-[10px] text-blue-500 bg-blue-50 px-2 py-0.5 rounded-full mt-1">系统同步</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-100 opacity-80">
+<div class="w-12 h-12 bg-orange-100 text-[#8B4513] rounded-xl flex items-center justify-center">
+<iconify-icon class="text-2xl" icon="mingcute:box-3-fill"></iconify-icon>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-gray-800">塑料盒回收减碳</h4>
+<p class="text-[10px] text-gray-400">2026.04.16 14:20 · 手动上传凭证</p>
+</div>
+<div class="text-right">
+<p class="text-orange-500 font-bold text-sm">审核中</p>
+<p class="text-[10px] text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full mt-1">手动申报</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 智能回收操作悬浮层 -->
+<div class="hidden absolute inset-0 bg-black/40 z-[60] flex items-end" id="recycling-modal">
+<div class="bg-white w-full rounded-t-[32px] p-6 animate-slide-up">
+<div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-6" onclick="closeRecycling()"></div>
+<h3 class="text-xl font-bold text-gray-800 mb-6">低碳行为记录</h3>
+<!-- 模式切换 -->
+<div class="flex bg-gray-100 p-1 rounded-xl mb-6">
+<button class="flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow-sm text-green-600" id="btn-sync">自动同步</button>
+<button class="flex-1 py-2 text-xs font-bold text-gray-500" id="btn-manual">手动上传</button>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-sm font-bold text-gray-700 block mb-2">投放品类</label>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3 border-2 border-green-500 bg-green-50 rounded-xl text-center">
+<iconify-icon class="text-xl text-green-600" icon="mingcute:paper-line"></iconify-icon>
+<p class="text-[10px] mt-1 text-green-700">可回收纸类</p>
+</div>
+<div class="p-3 border-2 border-gray-100 bg-gray-50 rounded-xl text-center">
+<iconify-icon class="text-xl text-gray-400" icon="mingcute:bottle-line"></iconify-icon>
+<p class="text-[10px] mt-1 text-gray-500">塑料瓶/罐</p>
+</div>
+<div class="p-3 border-2 border-gray-100 bg-gray-50 rounded-xl text-center">
+<iconify-icon class="text-xl text-gray-400" icon="mingcute:leaf-line"></iconify-icon>
+<p class="text-[10px] mt-1 text-gray-500">厨余垃圾</p>
+</div>
+</div>
+</div>
+<div id="manual-form">
+<label class="text-sm font-bold text-gray-700 block mb-2">估算重量 / 数量</label>
+<div class="flex gap-4 items-center">
+<input class="flex-1 p-4 bg-gray-50 rounded-xl border-none outline-none text-lg font-bold" placeholder="0.0" type="number"/>
+<span class="text-gray-500 font-bold">kg</span>
+</div>
+<div class="mt-4 p-4 bg-green-50 rounded-xl flex justify-between items-center">
+<span class="text-xs text-green-700">预估奖励积分</span>
+<span class="text-lg font-black text-green-600">+15 积分</span>
+</div>
+<div class="mt-4">
+<label class="text-sm font-bold text-gray-700 block mb-2">凭证照片</label>
+<div class="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center text-gray-400">
+<iconify-icon class="text-2xl" icon="mingcute:camera-line"></iconify-icon>
+</div>
+</div>
+</div>
+<button class="w-full bg-green-500 text-white py-4 rounded-2xl font-bold shadow-lg shadow-green-100 mt-4" onclick="closeRecycling()">提交记录</button>
+</div>
+</div>
+</div>
+<!-- 底部导航 -->
+<div class="bottom-nav">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:home-5-fill"></iconify-icon>
+<span class="text-[10px]">首页</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-green-600" href="action.html">
+<iconify-icon class="text-2xl" icon="mingcute:dot-grid-fill"></iconify-icon>
+<span class="text-[10px] font-bold">记录</span>
+</a>
+<div class="relative -top-6">
+<a class="w-14 h-14 bg-green-500 rounded-full border-[6px] border-white shadow-lg flex items-center justify-center text-white active:scale-90 transition-transform" href="scan.html">
+<iconify-icon class="text-2xl" icon="mingcute:scan-2-line"></iconify-icon>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="mall.html">
+<iconify-icon class="text-2xl" icon="mingcute:store-2-fill"></iconify-icon>
+<span class="text-[10px]">商城</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-fill"></iconify-icon>
+<span class="text-[10px]">我的</span>
+</a>
+</div>
+</div>
+<script>
+        function openRecycling() { document.getElementById('recycling-modal').classList.remove('hidden'); }
+        function closeRecycling() { document.getElementById('recycling-modal').classList.add('hidden'); }
+
+        // ECharts 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            var chartDom = document.getElementById('trendChart');
+            var myChart = echarts.init(chartDom);
+            var option = {
+                grid: { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: ['04.11', '04.12', '04.13', '04.14', '04.15', '04.16', '04.17'],
+                    axisLine: { show: false },
+                    axisTick: { show: false },
+                    axisLabel: { color: '#94a3b8', fontSize: 10 }
+                },
+                yAxis: {
+                    type: 'value',
+                    splitLine: { lineStyle: { type: 'dashed', color: '#f1f5f9' } },
+                    axisLabel: { color: '#94a3b8', fontSize: 10 }
+                },
+                series: [{
+                    data: [120, 300, 150, 480, 260, 520, 340],
+                    type: 'line',
+                    smooth: true,
+                    showSymbol: false,
+                    lineStyle: { color: '#22c55e', width: 3 },
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(34, 197, 94, 0.2)' },
+                            { offset: 1, color: 'rgba(34, 197, 94, 0)' }
+                        ])
+                    }
+                }]
+            };
+            myChart.setOption(option);
+        });
+    </script>
+</body>
+</html>
